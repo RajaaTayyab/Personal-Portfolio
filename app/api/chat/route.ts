@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
         "X-Title": "Tayyab Janjua Portfolio Assistant",
       },
       body: JSON.stringify({
-        model: "openai/gpt-4o-mini", // swap for any OpenRouter model id you prefer
+          model: "openrouter/free", // swap for any OpenRouter model id you prefer
         messages: [
           { role: "system", content: buildSystemPrompt() },
           // only forward the last ~10 turns to keep requests small
