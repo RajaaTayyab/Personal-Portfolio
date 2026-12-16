@@ -37,6 +37,7 @@ input, textarea { caret-color: var(--accent); }
 }
 .skip-link:focus { left: 16px; top: 16px; }
 
+@layer components {
 /* one button system: step on hover, press on click (emil: 160ms, scale .97) */
 .btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
@@ -56,6 +57,8 @@ input, textarea { caret-color: var(--accent); }
 /* text link with drawn underline */
 .link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 250ms var(--ease-out); }
 @media (hover: hover) { .link:hover { background-size: 100% 1px; } }
+
+}
 
 /* entrance: once, on load, never blocks content */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
