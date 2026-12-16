@@ -58,7 +58,7 @@ export function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          text: `Sorry, I'm having trouble responding right now — feel free to email ${profile.email} directly.`,
+          text: `I can't answer right now. Please email ${profile.email} directly.`,
         },
       ]);
     } finally {
@@ -75,7 +75,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="mb-4 w-[340px] sm:w-[380px] max-h-[520px] glass-panel rounded-2xl overflow-hidden flex flex-col shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+            className="mb-4 w-[340px] sm:w-[380px] max-h-[520px] bg-surface border border-line rounded-2xl overflow-hidden flex flex-col shadow-[0_24px_60px_-24px_rgba(21,23,26,0.35)]"
           >
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-line">
               <div className="flex items-center gap-2.5">
@@ -84,7 +84,7 @@ export function ChatWidget() {
                 </div>
                 <div>
                   <div className="text-sm font-semibold text-text leading-none">AI Assistant</div>
-                  <div className="text-[11px] text-muted mt-1">Ask me anything</div>
+                  <div className="text-[13px] text-muted mt-1">Ask me anything</div>
                 </div>
               </div>
               <button
@@ -103,8 +103,8 @@ export function ChatWidget() {
                     <div className="w-7 h-7 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0 mt-0.5">
                       <Bot size={14} strokeWidth={1.75} />
                     </div>
-                    <div className="bg-surface-2 border border-line rounded-xl rounded-tl-sm px-3.5 py-2.5 text-sm text-text">
-                      Hey! Ask me anything — I can also tell you about Tayyab&apos;s projects, stack,
+                    <div className="bg-bg border border-line rounded-xl rounded-tl-sm px-3.5 py-2.5 text-sm text-text">
+                      Ask me anything. I can also tell you about Tayyab&apos;s projects, stack,
                       experience, or how to reach him.
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export function ChatWidget() {
                       <button
                         key={s}
                         onClick={() => send(s)}
-                        className="text-xs px-3.5 py-2 rounded-full border border-line bg-surface-2/60 text-muted hover:text-text hover:border-accent/50 transition-colors"
+                        className="text-xs px-3.5 py-2 rounded-full border border-line bg-bg text-muted hover:text-text hover:border-accent/50 transition-colors"
                       >
                         {s}
                       </button>
@@ -124,7 +124,7 @@ export function ChatWidget() {
               {messages.map((m, i) =>
                 m.role === "user" ? (
                   <div key={i} className="flex justify-end">
-                    <div className="max-w-[85%] text-sm px-3.5 py-2.5 rounded-xl rounded-br-sm bg-accent text-[#1c0f08]">
+                    <div className="max-w-[85%] text-sm px-3.5 py-2.5 rounded-xl rounded-br-sm bg-accent text-on-accent">
                       {m.text}
                     </div>
                   </div>
@@ -133,7 +133,7 @@ export function ChatWidget() {
                     <div className="w-7 h-7 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0 mt-0.5">
                       <Bot size={14} strokeWidth={1.75} />
                     </div>
-                    <div className="max-w-[85%] text-sm px-3.5 py-2.5 rounded-xl rounded-tl-sm bg-surface-2 border border-line text-text whitespace-pre-wrap">
+                    <div className="max-w-[85%] text-sm px-3.5 py-2.5 rounded-xl rounded-tl-sm bg-bg border border-line text-text whitespace-pre-wrap">
                       {m.text}
                     </div>
                   </div>
@@ -144,7 +144,7 @@ export function ChatWidget() {
                   <div className="w-7 h-7 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0 mt-0.5">
                     <Bot size={14} strokeWidth={1.75} />
                   </div>
-                  <div className="px-3.5 py-2.5 rounded-xl rounded-tl-sm bg-surface-2 border border-line text-muted text-sm">
+                  <div className="px-3.5 py-2.5 rounded-xl rounded-tl-sm bg-bg border border-line text-muted text-sm">
                     Typing…
                   </div>
                 </div>
@@ -162,12 +162,12 @@ export function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-surface-2 border border-line rounded-full text-sm text-text placeholder:text-muted outline-none px-4 py-2.5 focus:border-accent/50 transition-colors"
+                className="flex-1 bg-bg border border-line rounded-full text-sm text-text placeholder:text-muted px-4 py-2.5 focus:border-accent transition-colors"
                 disabled={loading}
               />
               <button
                 type="submit"
-                className="w-9 h-9 rounded-full bg-accent text-[#1c0f08] flex items-center justify-center hover:bg-[#e3956f] transition-colors shrink-0 disabled:opacity-40"
+                className="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center hover:bg-accent-ink transition-colors shrink-0 disabled:opacity-40"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
               >
@@ -180,7 +180,7 @@ export function ChatWidget() {
 
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-14 h-14 rounded-full bg-accent text-[#1c0f08] shadow-[0_10px_40px_-10px_rgba(217,130,90,0.6)] flex items-center justify-center hover:bg-[#e3956f] hover:scale-105 transition-all"
+        className="w-14 h-14 rounded-full bg-accent text-on-accent shadow-[0_10px_30px_-10px_rgba(11,110,102,0.6)] flex items-center justify-center hover:bg-accent-ink active:scale-[0.97] transition-[transform,background-color] duration-150"
         aria-label={open ? "Close chat assistant" : "Open chat assistant"}
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
