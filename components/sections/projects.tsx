@@ -1,120 +1,81 @@
-"use client";
-
-import { useRef } from "react";
-import { Bot, Database, MessagesSquare, Network, ShieldCheck, Siren, Sparkles, type LucideIcon } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { FloatingOrbs } from "@/components/ui/floating-orbs";
 import { projects } from "@/lib/data";
+import { SectionHeading } from "@/components/ui/section-heading";
 
-const ICONS: Record<string, LucideIcon> = {
-  "Multi-Agent · Agentic AI": Bot,
-  "Data Analytics · Business Intelligence": Database,
-  "RAG · Vector Search · LLM": MessagesSquare,
-  "Agentic AI · LLM Orchestration": Network,
-  "FullStack · Computer Vision": ShieldCheck,
-  "Multi-Agent · Event-Driven": Siren,
-  "Generative AI Design Pattern": Sparkles,
-};
+const [featured, ...rest] = projects;
 
-function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const Icon = ICONS[project.tag] ?? Bot;
-
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  }
-
+function AgentDiagram() {
+  const agents = ["Tool use", "ReAct", "Chaining", "Reflection"];
   return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      className="group relative h-full rounded-2xl p-px overflow-hidden transition-transform duration-300 hover:-translate-y-1.5"
-    >
-      {/* cursor-tracking gradient border */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(280px circle at var(--mx) var(--my), rgba(217,130,90,0.55), rgba(181,129,74,0.25) 40%, transparent 70%)",
-        }}
-      />
-      <div className="absolute inset-px rounded-2xl glass-panel" />
-
-      <div className="relative h-full flex flex-col p-6 rounded-2xl">
-        {/* top accent line */}
-        <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-
-        <div className="flex items-start justify-between mb-4">
-          <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-            <Icon size={18} strokeWidth={1.75} />
-          </div>
-          <span className="font-mono text-[11px] text-muted mt-1.5">{String(index + 1).padStart(2, "0")}</span>
-        </div>
-
-        <div className="font-mono text-[11px] text-accent uppercase tracking-wider mb-2 leading-relaxed">
-          {project.tag} · {project.date}
-        </div>
-        <h3 className="font-head text-[19px] font-semibold mb-2.5 leading-snug">{project.title}</h3>
-        <p className="text-muted text-sm mb-4 flex-1 leading-relaxed">{project.description}</p>
-
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.stack.map((s) => (
-            <span
-              key={s}
-              className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface-2 border border-line text-muted"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex gap-4 text-[13px] font-mono pt-4 border-t border-line">
-          <a
-            href={project.codeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent-2 border-b border-transparent hover:border-accent-2 transition-colors"
-          >
-            Code ↗
-          </a>
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-2 border-b border-transparent hover:border-accent-2 transition-colors"
-            >
-              Live demo ↗
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
+    <svg viewBox="0 0 520 340" role="img" aria-label="A traveller request fans out to four agents running in parallel, which merge into one plan" className="h-auto w-full">
+      <rect x="20" y="150" width="104" height="40" rx="8" fill="var(--surface)" stroke="var(--line)" />
+      <text x="72" y="175" textAnchor="middle" fontSize="14" fill="var(--text)">Traveller</text>
+      {agents.map((a, i) => {
+        const y = 40 + i * 80;
+        return (
+          <g key={a}>
+            <path d={`M124 170 C 170 170, 170 ${y + 20}, 210 ${y + 20}`} fill="none" stroke="var(--line)" strokeWidth="1.5" />
+            <path d={`M124 170 C 170 170, 170 ${y + 20}, 210 ${y + 20}`} fill="none" stroke="var(--accent)" strokeWidth="1.5" className="flow" style={{ animationDelay: `${i * 0.2}s` }} />
+            <rect x="210" y={y} width="112" height="40" rx="8" fill="var(--surface)" stroke="var(--line)" />
+            <text x="266" y={y + 25} textAnchor="middle" fontSize="14" fill="var(--text)">{a}</text>
+            <path d={`M322 ${y + 20} C 362 ${y + 20}, 362 170, 396 170`} fill="none" stroke="var(--line)" strokeWidth="1.5" />
+          </g>
+        );
+      })}
+      <rect x="396" y="150" width="104" height="40" rx="8" fill="var(--accent)" />
+      <text x="448" y="175" textAnchor="middle" fontSize="14" fontWeight="600" fill="var(--on-accent)">Plan</text>
+    </svg>
   );
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="py-28 relative z-10 overflow-hidden">
-      <FloatingOrbs variant="default" />
-      <div className="max-w-[1120px] mx-auto px-7">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Selected work"
-          sub="Agentic systems, retrieval pipelines, and data products built end to end."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06} className="h-full">
-              <ProjectCard project={p} index={i} />
-            </Reveal>
+    <section id="work" className="border-t border-line py-24 lg:py-32">
+      <div className="mx-auto max-w-wrap px-6">
+        <SectionHeading title="Selected work" sub="Agent systems, retrieval pipelines, analytics and full stack products, each with public code." />
+
+        <article className="grid items-center gap-10 rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+          <AgentDiagram />
+          <div>
+            <p className="text-meta text-muted">Featured · {featured.date} · Live</p>
+            <h3 className="mt-3 text-title font-bold">{featured.title}</h3>
+            <dl className="mt-6 grid gap-4">
+              {[
+                ["Problem", "Planning a trip in Pakistan means checking routes, prices and weather across many sources, mostly in one language."],
+                ["What I built", "A FastAPI service where four specialist agents (tool use, ReAct, prompt chaining, reflection) run in parallel with asyncio, grounded in live Google Search data."],
+                ["Result", "A live concierge that returns a full plan in English or Urdu, with a right-to-left layout."],
+              ].map(([k, v]) => (
+                <div key={k} className="grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-4">
+                  <dt className="font-semibold">{k}</dt>
+                  <dd className="text-muted">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-meta text-muted">{featured.stack.join(" · ")}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {featured.liveUrl && <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Open live demo <span className="arrow" aria-hidden>↗</span></a>}
+              <a href={featured.codeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Read the code</a>
+            </div>
+          </div>
+        </article>
+
+        <ul className="mt-16">
+          {rest.map((p) => (
+            <li key={p.title} className="group grid gap-4 border-t border-line py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_auto] lg:gap-12">
+              <div>
+                <h3 className="text-sub font-semibold">{p.title}</h3>
+                <p className="mt-2 text-meta text-muted">{p.tag} · {p.date}</p>
+              </div>
+              <div>
+                <p className="max-w-[64ch] text-muted">{p.description}</p>
+                <p className="mt-3 text-meta text-muted">{p.stack.join(" · ")}</p>
+              </div>
+              <div className="flex gap-5 lg:flex-col lg:items-end lg:gap-2">
+                {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center font-semibold text-accent">Live demo ↗</a>}
+                <a href={p.codeUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center font-semibold">Code ↗</a>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

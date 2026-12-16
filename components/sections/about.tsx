@@ -1,49 +1,38 @@
-import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { FloatingOrbs } from "@/components/ui/floating-orbs";
 
 const facts = [
-  { label: "Currently at", value: "Air University, ISB" },
-  { label: "Degree", value: "BS Software Engineering" },
-  { label: "Prior experience", value: "DevOps Intern | Eurus Technologies" },
-  { label: "Location", value: "Islamabad, Pakistan" },
+  ["Now", "Full Stack Engineer, Rplced (part-time)"],
+  ["Before", "AI Engineering Intern, GrowthRise Solutions · DevOps Intern, Eurus Technologies"],
+  ["Studying", "BS Software Engineering, Air University, to Aug 2027"],
+  ["Based in", "Islamabad, Pakistan"],
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-28 relative z-10 overflow-hidden">
-      <FloatingOrbs variant="compact" />
-      <div className="max-w-[1120px] mx-auto px-7">
-        <SectionHeading
-          eyebrow="About"
-          title="Building systems which think for themselves."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-14">
-          <Reveal className="space-y-4 text-[15.5px] text-muted max-w-xl">
+    <section id="about" className="border-t border-line py-24 lg:py-32">
+      <div className="mx-auto max-w-wrap px-6">
+        <SectionHeading title="About" />
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr]">
+          <div className="max-w-[62ch] space-y-5 text-lead text-muted">
             <p>
-              I&apos;m a <strong className="text-text font-medium">Software Engineering student</strong> at
-              Air University Islamabad with a relentless focus on{" "}
-              <strong className="text-text font-medium">agentic AI systems and LLM integration</strong>. My
-              work spans from designing self-improving AI agents to architecting scalable backend
-              pipelines.
+              I&apos;m a <b className="font-semibold text-text">Full Stack Engineer at Rplced</b> and a Software Engineering
+              student at Air University, Islamabad. I work across the whole product: the React and TypeScript interface,
+              the Python or Node service behind it, and the LLM features in the middle.
             </p>
             <p>
-              Beyond code, I&apos;ve spent time in <strong className="text-text font-medium">DevOps</strong>{" "}
-              configuring CI/CD pipelines, Docker environments, and cloud deployments giving me an
-              end-to-end perspective that most AI engineers lack.
+              My focus is <b className="font-semibold text-text">agentic AI and LLM integration</b>: multi-agent systems,
+              retrieval pipelines and grounded assistants. A DevOps internship taught me to ship them too, with Docker,
+              CI/CD and the networking that keeps them up.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="glass-panel rounded-2xl divide-y divide-line/60 overflow-hidden">
-              {facts.map((f) => (
-                <div key={f.label} className="flex items-center justify-between px-5 py-4 text-sm">
-                  <span className="text-muted font-mono text-xs uppercase tracking-wider">{f.label}</span>
-                  <span className="text-text font-medium text-right">{f.value}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          </div>
+          <dl className="border-t border-line">
+            {facts.map(([k, v]) => (
+              <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[110px_1fr] sm:gap-4">
+                <dt className="font-semibold">{k}</dt>
+                <dd className="text-muted">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
