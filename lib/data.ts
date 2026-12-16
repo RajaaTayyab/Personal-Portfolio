@@ -1,20 +1,38 @@
 export const profile = {
   name: "Tayyab Ahmed Janjua",
-  role: "AI Engineering Intern @ GrowthRise Solutions · Building Agentic & Generative AI Systems",
+  role: "Full Stack Engineer at Rplced · Agentic AI and DevOps",
   location: "Islamabad, Pakistan",
   email: "tayyabjanjua14@gmail.com",
   github: "https://github.com/RajaaTayyab",
   linkedin: "https://www.linkedin.com/in/tayyab-ahmed-janjua-8479a7247/", 
   summary:
-    "Software Engineering student with a growing interest in cloud computing and data science. Currently building agentic and generative AI systems as an AI Engineering Intern at GrowthRise Solutions, with prior DevOps experience at Eurus Technologies and a track record shipping RAG pipelines, multi-agent systems, and production APIs.",
+    "Full Stack Engineer at Rplced and BS Software Engineering student at Air University, Islamabad. Builds React and TypeScript front ends, Python and Node back ends, multi-agent LLM systems and RAG pipelines, with prior AI engineering work at GrowthRise Solutions and DevOps work at Eurus Technologies.",
   topSkills: ["Automation", "Artificial Neural Networks", "Prompt Engineering"],
 };
 
 export const experience = [
   {
+    role: "Full Stack Engineer",
+    company: "Rplced",
+    period: "Sept 2026 – Present",
+    type: "Part-time",
+    project: {
+      title: "Islamic Spiritual Companion App",
+      stack: ["React", "TypeScript", "Supabase", "PWA"],
+      summary: "An installable app that brings prayer tracking, Quran reading and AI guidance together.",
+    },
+    points: [
+      "Designed AI advisors that answer with cited Quran and hadith sources, each linking to the exact verse.",
+      "Shipped a Quran reader with 21 reciters, gapless audio and progress tracking, plus prayer tracking based on the user's location.",
+      "Integrated subscription billing, community features and an admin dashboard, in English and Arabic (right-to-left).",
+      "Secured user data with database access rules, works offline, and is covered by 1,100+ automated tests.",
+    ],
+  },
+  {
     role: "AI Engineering Intern",
     company: "GrowthRise Solutions",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – Aug 2026",
+    type: "Internship",
     points: [
       "Reverse engineered and documented automated workflows in a production ecommerce CRM to support onboarding and process handoff.",
       "Built a full-stack employee monitoring platform with 7-role RBAC, using FastAPI, PostgreSQL/TimescaleDB, React/TypeScript, and a MediaPipe-based desktop agent for real-time face/hand detection.",
@@ -26,9 +44,10 @@ export const experience = [
     role: "DevOps Intern",
     company: "Eurus Technologies",
     period: "Jul 2025 – Sep 2025",
+    type: "Internship",
     points: [
       "Optimized system administration tasks by developing custom Bash scripts and automating routine maintenance.",
-      "Built a 3-tier web application using Python (Flask API) for the backend, ensuring seamless data flow between the presentation and data layers.",
+      "Built a 3-tier web application using Python (Flask API) for the backend, passing data between the presentation and data layers.",
       "Configured cross-platform networking to link a local MySQL instance with a remote Apache server, managing firewall rules and network protocols for a stable, secure LAMP environment.",
       "Orchestrated containerization strategies with Docker and Docker Compose, writing custom YAML configs to manage multi-container environments, networking, and persistent data volumes.",
       "Automated CI/CD pipelines by implementing Jenkins and GitHub Actions, reducing manual deployment time.",
@@ -42,13 +61,13 @@ export const projects = [
     tag: "Multi-Agent · Agentic AI",
     date: "Jun 2026",
     description:
-      "Production multi-agent AI concierge for Pakistan tourism. Four specialist agents (Tool Use, ReAct, Prompt Chaining, Reflection) run in parallel via asyncio, grounded by live Google Search data. Featuring a Bilingual English/Urdu output with RTL layout.",
+      "Production multi-agent AI concierge for Pakistan tourism. Four specialist agents (Tool Use, ReAct, Prompt Chaining, Reflection) run in parallel via asyncio, grounded by live Google Search data. Answers in English or Urdu, with a right-to-left layout.",
     stack: ["Python", "FastAPI", "Agentic AI", "Groq LLaMA-3.3", "Multi-Agent", "Serper API", "Multi Language"],
     codeUrl: "https://github.com/RajaaTayyab/Agentic-AI-Pakistan-Travel-PLanner",
     liveUrl: "https://agentic-ai-pakistan-travel-planner.onrender.com/",
   },
   {
-    title: "Cinematrics Intelligence Dashboard",
+    title: "CineMetrics Intelligence Dashboard",
     tag: "Data Analytics · Business Intelligence",
     date: "Dec 2025",
     description:
@@ -62,7 +81,7 @@ export const projects = [
     tag: "RAG · Vector Search · LLM",
     date: "Apr 2026",
     description:
-      "Natural language querying over private PDF documents. Semantic search powered by Pinecone vector embeddings with Groq LLaMA-3.1 for generation zero hallucination on grounded data.",
+      "Natural language querying over private PDF documents. Semantic search powered by Pinecone vector embeddings with Groq LLaMA-3.1 for generation, answering only from the retrieved passages.",
     stack: ["Python", "FastAPI", "Pinecone", "LLaMA-3.1", "Vector DB", "RAG"],
     codeUrl: "https://github.com/RajaaTayyab/AI-Powered-RAG-Chatbot",
     liveUrl: null,
@@ -82,7 +101,7 @@ export const projects = [
     tag: "FullStack · Computer Vision",
     date: "2026",
     description:"An employee attentiveness monitoring platform featuring a 7-role RBAC backend, a real-time web dashboard, and a computer vision desktop agent for edge detection, automated flagging, and audit logging.",
-    stack:["FastAPI", "React JS", "Next JS", "TypeScript", "MediaPipe","PostgreSQL", "TimeescaleDB", "Docker"],
+    stack:["FastAPI", "React", "Next.js", "TypeScript", "MediaPipe","PostgreSQL", "TimescaleDB", "Docker"],
     codeUrl:"https://github.com/RajaaTayyab/rbac_monitoring",
     liveUrl: null,
   },
@@ -112,7 +131,7 @@ export const stack = {
     "MCP Servers",
     "OpenClaw Agents",
   ],
-  Backend: ["FastAPI", "Flask", "Pydantic", "REST APIs", "n8n", "django", "Node.js"],
+  Backend: ["FastAPI", "Flask", "Pydantic", "REST APIs", "n8n", "Django", "Node.js"],
   Databases: ["MySQL", "MongoDB", "Redis", "Firebase", "Pinecone", "Supabase"],
   DevOps: ["Docker", "Nginx", "Jenkins", "GitHub Actions", "Bash", "ngrok"],
 };
