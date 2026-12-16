@@ -3,6 +3,6 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://tayyabjanjua.dev/sitemap.xml",
+    sitemap: "https://tayyab-janjua-portfolio.vercel.app/sitemap.xml",
   };
 }

@@ -1,47 +1,36 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import "@/styles/globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["500", "600", "700"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-const SITE_URL = "https://tayyabjanjua.dev";
+const SITE_URL = "https://tayyab-janjua-portfolio.vercel.app";
+const TITLE = "Tayyab Ahmed Janjua, Full Stack Engineer (AI and DevOps)";
+const DESCRIPTION =
+  "Full Stack Engineer at Rplced. React and TypeScript front ends, Python and Node back ends, multi-agent LLM systems, and the Docker and CI/CD pipelines that deploy them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Tayyab Ahmed Janjua — Software Engineer / Agentic AI",
-  description:
-    "Software Engineering student building agentic AI systems, RAG pipelines, and the DevOps infrastructure that ships them.",
-  openGraph: {
-    title: "Tayyab Ahmed Janjua — Software Engineer / Agentic AI",
-    description:
-      "Software Engineering student building agentic AI systems, RAG pipelines, and DevOps infrastructure.",
-    url: SITE_URL,
-    siteName: "Tayyab Ahmed Janjua",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tayyab Ahmed Janjua — Software Engineer / Agentic AI",
-    description: "Agentic AI systems, RAG pipelines, DevOps infrastructure.",
-    images: ["/og-image.png"],
-  },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, siteName: "Tayyab Ahmed Janjua", type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
+export const viewport: Viewport = { themeColor: "#F3F0E8" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
-      <body className="font-body bg-bg text-text antialiased">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
+    <html lang="en" className={sans.variable}>
+      <body className="font-sans text-body bg-bg text-text antialiased">
+        <a href="#main" className="skip-link">Skip to content</a>
         {children}
       </body>
     </html>

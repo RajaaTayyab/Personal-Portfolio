@@ -1,40 +1,33 @@
 import type { Config } from "tailwindcss";
 
+// Atlas design tokens. Colours, type and motion live here and in globals.css :root.
 const config: Config = {
-  darkMode: "class",
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#141210",
-        surface: "#1c1917",
-        "surface-2": "#221e1a",
-        line: "#322c26",
-        text: "#eee7dd",
-        muted: "#a89e93",
-        accent: "#d9825a",
-        "accent-2": "#b5814a",
-        slate: "#3d5763",
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        line: "var(--line)",
+        text: "var(--text)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
+        "accent-ink": "var(--accent-ink)",
+        "on-accent": "var(--on-accent)",
       },
       fontFamily: {
-        head: ["var(--font-space-grotesk)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "monospace"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      backgroundImage: {
-        "grad-accent": "linear-gradient(120deg, #d9825a, #b5814a)",
+      fontSize: {
+        display: ["var(--t-display)", { lineHeight: "1.02", letterSpacing: "-0.035em" }],
+        title: ["var(--t-title)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
+        sub: ["var(--t-sub)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+        lead: ["var(--t-lead)", { lineHeight: "1.55" }],
+        body: ["var(--t-body)", { lineHeight: "1.6" }],
+        meta: ["var(--t-meta)", { lineHeight: "1.45" }],
       },
-      keyframes: {
-        blink: { "50%": { opacity: "0" } },
-        pulse2: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.4" } },
-      },
-      animation: {
-        blink: "blink 1s step-end infinite",
-        pulse2: "pulse2 2s ease-in-out infinite",
-      },
+      maxWidth: { wrap: "1200px" },
+      transitionTimingFunction: { out: "cubic-bezier(0.23, 1, 0.32, 1)" },
     },
   },
   plugins: [],
