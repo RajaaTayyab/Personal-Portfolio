@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: "Schibsted Grotesk Variable";
   /* colour: warm paper, ink, one deep teal accent (all pairs WCAG AA) */
   --bg: #f3f0e8;
   --surface: #fbfaf6;
