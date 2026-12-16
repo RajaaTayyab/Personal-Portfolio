@@ -1,31 +1,9 @@
 import { projects } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { FlowDiagram } from "@/components/ui/flow-diagram";
+import { ProjectPreview } from "@/components/ui/project-preview";
 
 const [featured, ...rest] = projects;
-
-function AgentDiagram() {
-  const agents = ["Tool use", "ReAct", "Chaining", "Reflection"];
-  return (
-    <svg viewBox="0 0 520 340" role="img" aria-label="A traveller request fans out to four agents running in parallel, which merge into one plan" className="h-auto w-full">
-      <rect x="20" y="150" width="104" height="40" rx="8" fill="var(--surface)" stroke="var(--line)" />
-      <text x="72" y="175" textAnchor="middle" fontSize="14" fill="var(--text)">Traveller</text>
-      {agents.map((a, i) => {
-        const y = 40 + i * 80;
-        return (
-          <g key={a}>
-            <path d={`M124 170 C 170 170, 170 ${y + 20}, 210 ${y + 20}`} fill="none" stroke="var(--line)" strokeWidth="1.5" />
-            <path d={`M124 170 C 170 170, 170 ${y + 20}, 210 ${y + 20}`} fill="none" stroke="var(--accent)" strokeWidth="1.5" className="flow" style={{ animationDelay: `${i * 0.2}s` }} />
-            <rect x="210" y={y} width="112" height="40" rx="8" fill="var(--surface)" stroke="var(--line)" />
-            <text x="266" y={y + 25} textAnchor="middle" fontSize="14" fill="var(--text)">{a}</text>
-            <path d={`M322 ${y + 20} C 362 ${y + 20}, 362 170, 396 170`} fill="none" stroke="var(--line)" strokeWidth="1.5" />
-          </g>
-        );
-      })}
-      <rect x="396" y="150" width="104" height="40" rx="8" fill="var(--accent)" />
-      <text x="448" y="175" textAnchor="middle" fontSize="14" fontWeight="600" fill="var(--on-accent)">Plan</text>
-    </svg>
-  );
-}
 
 export function Projects() {
   return (
@@ -33,8 +11,8 @@ export function Projects() {
       <div className="mx-auto max-w-wrap px-6">
         <SectionHeading title="Selected work" sub="Agent systems, retrieval pipelines, analytics and full stack products, each with public code." />
 
-        <article className="grid items-center gap-10 rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
-          <AgentDiagram />
+        <article data-reveal className="lift grid items-center gap-10 rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+          <FlowDiagram flow={featured.flow} />
           <div>
             <p className="text-meta text-muted">Featured · {featured.date} · Live</p>
             <h3 className="mt-3 text-title font-bold">{featured.title}</h3>
@@ -58,11 +36,12 @@ export function Projects() {
           </div>
         </article>
 
+        <ProjectPreview diagrams={rest.map((p) => <FlowDiagram key={p.title} flow={p.flow} />)}>
         <ul className="mt-16">
-          {rest.map((p) => (
-            <li key={p.title} className="group grid gap-4 border-t border-line py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_auto] lg:gap-12">
+          {rest.map((p, i) => (
+            <li key={p.title} data-reveal style={{ ["--d" as string]: `${(i % 3) * 70}ms` }} className="row-hover group grid gap-4 border-t border-line py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_auto] lg:gap-12">
               <div>
-                <h3 className="text-sub font-semibold">{p.title}</h3>
+                <h3 data-preview={i} className="preview-trigger inline cursor-default text-sub font-semibold transition-colors duration-200 hover:text-accent">{p.title}</h3>
                 <p className="mt-2 text-meta text-muted">{p.tag} · {p.date}</p>
               </div>
               <div>
@@ -76,6 +55,7 @@ export function Projects() {
             </li>
           ))}
         </ul>
+        </ProjectPreview>
       </div>
     </section>
   );

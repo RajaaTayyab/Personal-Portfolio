@@ -13,7 +13,7 @@ export function About() {
       <div className="mx-auto max-w-wrap px-6">
         <SectionHeading title="About" />
         <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr]">
-          <div className="max-w-[62ch] space-y-5 text-lead text-muted">
+          <div data-reveal className="max-w-[62ch] space-y-5 text-lead text-muted">
             <p>
               I&apos;m a <b className="font-semibold text-text">Full Stack Engineer at Rplced</b> and a Software Engineering
               student at Air University, Islamabad. I work across the whole product: the React and TypeScript interface,
@@ -25,9 +25,9 @@ export function About() {
               CI/CD and the networking that keeps them up.
             </p>
           </div>
-          <dl className="border-t border-line">
+          <dl data-reveal style={{ ["--d" as string]: "120ms" }} className="border-t border-line">
             {facts.map(([k, v]) => (
-              <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[110px_1fr] sm:gap-4">
+              <div key={k} className="row-hover grid gap-1 border-b border-line py-4 sm:grid-cols-[110px_1fr] sm:gap-4">
                 <dt className="font-semibold">{k}</dt>
                 <dd className="text-muted">{v}</dd>
               </div>

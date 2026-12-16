@@ -76,3 +76,68 @@ input, textarea { caret-color: var(--accent); }
   .btn, .arrow, .link { transition-duration: 0ms; }
 }
 @keyframes fade { from { opacity: 0; } }
+
+/* ---------- motion system ---------- */
+/* scroll reveal: hidden only once JS is running, so no-JS users see everything */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* timeline rail draws down instead of fading */
+.js .tl-rail[data-reveal] { opacity: 1; transform: scaleY(0); transform-origin: top; transition: transform 1600ms var(--ease-out); }
+.js .tl-rail[data-reveal].is-in { transform: scaleY(1); }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); background: var(--bg); transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease, transform 200ms var(--ease-out); }
+
+/* experience */
+.xp-point::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1px; background: var(--accent); transition: width 250ms var(--ease-out); }
+.xp-card { transition: transform 300ms var(--ease-out), border-color 300ms ease, box-shadow 300ms ease; }
+.xp-node { transition: transform 300ms var(--ease-out), background-color 300ms ease; }
+.live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); animation: ping 2s var(--ease-out) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* rows that slide on hover */
+.row-hover { transition: transform 300ms var(--ease-out), border-color 300ms ease; }
+.lift { transition: transform 300ms var(--ease-out), box-shadow 300ms ease, border-color 300ms ease; }
+
+/* project hover preview: scales up from the cursor side */
+.preview-inner { opacity: 0; transform: scale(.92); transform-origin: left center; transition: opacity 200ms ease, transform 250ms var(--ease-out); }
+.preview-inner.is-on { opacity: 1; transform: none; }
+
+/* tools marquee */
+.marquee { display: flex; overflow: hidden; gap: 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; flex-shrink: 0; gap: 12px; min-width: 100%; justify-content: space-around; animation: scroll-x var(--speed, 45s) linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item { white-space: nowrap; padding: 12px 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 17px; font-weight: 500; transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease, transform 200ms var(--ease-out); }
+@keyframes scroll-x { to { transform: translateX(calc(-100% - 12px)); } }
+
+.chip-solid { background: var(--surface); color: var(--text); padding: 8px 16px; font-size: 15px; }
+
+/* brand-tinted pills: soft wash + border + dot in the tool's own colour */
+.marquee-item { display: inline-flex; align-items: center; gap: 9px; color: var(--text);
+  background: color-mix(in srgb, var(--c) 9%, var(--surface)); border-color: color-mix(in srgb, var(--c) 35%, var(--line)); }
+.marquee-icon { flex-shrink: 0; fill: var(--c); transition: fill 200ms ease, transform 300ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .chip.chip-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+  .marquee-item:hover .marquee-icon { fill: var(--on-accent); transform: rotate(-8deg) scale(1.1); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .xp:hover .xp-card { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 18px 40px -24px rgba(21,23,26,.25); }
+  .xp:hover .xp-node { transform: scale(1.3); background: var(--accent); }
+  .xp-point:hover::before { width: 16px; }
+  .xp-point:hover { color: var(--text); }
+  .row-hover:hover { transform: translateX(6px); border-color: var(--text); }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(21,23,26,.3); }
+  .marquee-item:hover { color: var(--on-accent); background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js .tl-rail[data-reveal] { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .live-dot::after { animation: none; }
+  .preview-inner { transition: none; }
+  .marquee { flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track[aria-hidden="true"] { display: none; }
+  .marquee-track { flex-wrap: wrap; justify-content: center; }
+  .chip, .xp-card, .xp-node, .row-hover, .lift, .marquee-item { transition: none; }
+}

@@ -16,6 +16,7 @@ export const experience = [
     company: "Rplced",
     period: "Sept 2026 – Present",
     type: "Part-time",
+    tags: ["React", "TypeScript", "Supabase", "PWA", "LLMs", "i18n / RTL"],
     project: {
       title: "Islamic Spiritual Companion App",
       stack: ["React", "TypeScript", "Supabase", "PWA"],
@@ -33,6 +34,7 @@ export const experience = [
     company: "GrowthRise Solutions",
     period: "Jul 2026 – Aug 2026",
     type: "Internship",
+    tags: ["FastAPI", "PostgreSQL", "TimescaleDB", "React", "MediaPipe", "MCP", "pgvector"],
     points: [
       "Reverse engineered and documented automated workflows in a production ecommerce CRM to support onboarding and process handoff.",
       "Built a full-stack employee monitoring platform with 7-role RBAC, using FastAPI, PostgreSQL/TimescaleDB, React/TypeScript, and a MediaPipe-based desktop agent for real-time face/hand detection.",
@@ -45,6 +47,7 @@ export const experience = [
     company: "Eurus Technologies",
     period: "Jul 2025 – Sep 2025",
     type: "Internship",
+    tags: ["Bash", "Flask", "MySQL", "Apache", "Docker", "Jenkins", "GitHub Actions"],
     points: [
       "Optimized system administration tasks by developing custom Bash scripts and automating routine maintenance.",
       "Built a 3-tier web application using Python (Flask API) for the backend, passing data between the presentation and data layers.",
@@ -55,9 +58,12 @@ export const experience = [
   },
 ];
 
-export const projects = [
+export type Flow = { kind: "fan" | "chain"; from: string; nodes: string[]; to: string };
+
+export const projects: { title: string; flow: Flow; tag: string; date: string; description: string; stack: string[]; codeUrl: string; liveUrl: string | null }[] = [
   {
     title: "Pakistan AI Travel Planner",
+    flow: { kind: "fan", from: "Traveller", nodes: ["Tool use", "ReAct", "Chaining", "Reflection"], to: "Plan" },
     tag: "Multi-Agent · Agentic AI",
     date: "Jun 2026",
     description:
@@ -68,6 +74,7 @@ export const projects = [
   },
   {
     title: "CineMetrics Intelligence Dashboard",
+    flow: { kind: "chain", from: "TMDB 5k", nodes: ["Clean (Pandas)", "Filters", "ROI & genres", "Charts"], to: "Dashboard" },
     tag: "Data Analytics · Business Intelligence",
     date: "Dec 2025",
     description:
@@ -78,6 +85,7 @@ export const projects = [
   },
   {
     title: "AI-Powered RAG Chatbot",
+    flow: { kind: "chain", from: "PDFs", nodes: ["Chunk", "Embed", "Pinecone", "LLaMA-3.1"], to: "Answer" },
     tag: "RAG · Vector Search · LLM",
     date: "Apr 2026",
     description:
@@ -88,6 +96,7 @@ export const projects = [
   },
   {
     title: "Multi-Agent FYP Proposal Evaluator",
+    flow: { kind: "fan", from: "Proposal", nodes: ["Feasibility", "Methodology", "Architecture", "Novelty"], to: "Verdict" },
     tag: "Agentic AI · LLM Orchestration",
     date: "2026",
     description:
@@ -98,6 +107,7 @@ export const projects = [
   },
   {
     title:"RBAC Monitoring Platform",
+    flow: { kind: "chain", from: "Webcam", nodes: ["MediaPipe agent", "FastAPI + RBAC", "TimescaleDB", "Dashboard"], to: "Flags" },
     tag: "FullStack · Computer Vision",
     date: "2026",
     description:"An employee attentiveness monitoring platform featuring a 7-role RBAC backend, a real-time web dashboard, and a computer vision desktop agent for edge detection, automated flagging, and audit logging.",
@@ -107,6 +117,7 @@ export const projects = [
   },
   {
     title: "Disaster Response Simulator",
+    flow: { kind: "fan", from: "YAML scenario", nodes: ["Movement", "Routing", "Panic", "Triage"], to: "Message bus" },
     tag: "Multi-Agent · Event-Driven",
     date: "2026",
     description:
@@ -126,12 +137,10 @@ export const stack = {
     "scikit-learn",
     "TensorFlow",
     "LangGraph",
-    "RAG",
-    "Artificial Neural Networks",
     "MCP Servers",
     "OpenClaw Agents",
   ],
-  Backend: ["FastAPI", "Flask", "Pydantic", "REST APIs", "n8n", "Django", "Node.js"],
+  Backend: ["FastAPI", "Flask", "Pydantic", "n8n", "Django", "Node.js"],
   Databases: ["MySQL", "MongoDB", "Redis", "Firebase", "Pinecone", "Supabase"],
   DevOps: ["Docker", "Nginx", "Jenkins", "GitHub Actions", "Bash", "ngrok"],
 };

@@ -8,6 +8,7 @@ import { TechStack } from "@/components/sections/tech-stack";
 import { Resume } from "@/components/sections/resume";
 import { Services } from "@/components/sections/services";
 import { Contact } from "@/components/sections/contact";
+import { RevealRoot } from "@/components/ui/reveal-root";
 import { ChatWidget } from "@/components/ui/chat-widget";
 
 export default function Home() {
@@ -17,8 +18,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Experience />
-        <Projects />
         <About />
+        <Projects />
         <TechStack />
         <Services />
         <Resume />
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <ChatWidget />
+      <RevealRoot />
     </>
   );
 }

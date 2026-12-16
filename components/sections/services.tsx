@@ -13,9 +13,9 @@ export function Services() {
       <div className="mx-auto max-w-wrap px-6">
         <SectionHeading title="Freelance builds" sub="Taking on paid projects alongside my role at Rplced." />
         <ul className="grid gap-x-12 md:grid-cols-2">
-          {services.map(([t, d]) => (
-            <li key={t} className="border-t border-line py-7">
-              <h3 className="text-sub font-semibold">{t}</h3>
+          {services.map(([t, d], i) => (
+            <li key={t} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }} className="row-hover group border-t border-line py-7">
+              <h3 className="text-sub font-semibold transition-colors duration-200 group-hover:text-accent">{t}</h3>
               <p className="mt-3 max-w-[52ch] text-muted">{d}</p>
             </li>
           ))}
